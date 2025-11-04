@@ -1,0 +1,42 @@
+# render.yaml - plantilla para Render (ajusta nombres/planes según prefieras)
+services:
+  - type: web
+    name: saas-backend
+    env: docker
+    repo: ""
+    branch: main
+    dockerfilePath: backend/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: "8000"
+  - type: web
+    name: saas-ml
+    env: docker
+    repo: ""
+    branch: main
+    dockerfilePath: ml_service/Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: "8500"
+
+static_sites:
+  - type: static
+    name: saas-frontend
+    repo: ""
+    branch: main
+    buildCommand: "cd frontend && npm install && npm run build"
+    publishPath: "frontend/dist"
+    plan: free
+
+databases:
+  - name: saas-db
+    engine: postgres
+    version: "13"
+    plan: starter
+
+addons:
+  - name: saas-redis
+    type: redis
+    plan: starter
