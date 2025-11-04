@@ -3,7 +3,7 @@ services:
   - type: web
     name: saas-backend
     env: docker
-    repo: ""
+    repo: "https://github.com/fernandotritton/saas_ven_app_mvp"
     branch: main
     dockerfilePath: backend/Dockerfile
     plan: free
@@ -13,7 +13,7 @@ services:
   - type: web
     name: saas-ml
     env: docker
-    repo: ""
+    repo: "https://github.com/fernandotritton/saas_ven_app_mvp"
     branch: main
     dockerfilePath: ml_service/Dockerfile
     plan: free
@@ -24,7 +24,7 @@ services:
 static_sites:
   - type: static
     name: saas-frontend
-    repo: ""
+    repo: "https://github.com/fernandotritton/saas_ven_app_mvp"
     branch: main
     buildCommand: "cd frontend && npm install && npm run build"
     publishPath: "frontend/dist"
